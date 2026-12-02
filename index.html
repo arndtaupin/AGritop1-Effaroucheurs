@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agritop1 Canon Sms — Vos effaroucheurs à gaz dans votre poche</title>
+  <style>
+    :root {
+      --navy: #0e2c4e;
+      --navy-dark: #091d35;
+      --green: #227a3d;
+      --green-bright: #34a853;
+      --green-soft: #e8f5ec;
+      --gold: #f0c419;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --ink: #17231c;
+      --muted: #4b5c52;
+      --border: #d5e0da;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(14, 44, 78, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand span { color: var(--green-bright); }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.86);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:hover { background: #1b6331; transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: var(--navy-dark); }
+    .btn-gold:hover { background: #e0b40d; }
+    .btn-outline { background: var(--surface); color: var(--navy); border: 1.5px solid var(--navy); }
+    .btn-outline:hover { background: #eef3f8; }
+
+    .hero-band {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #16446b 100%);
+      color: #fff;
+      padding: 48px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(52, 168, 83, 0.2);
+      border: 1px solid rgba(52, 168, 83, 0.45);
+      color: #8ce6a3;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      line-height: 1.14;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 20px;
+    }
+
+    .hero-checks {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    .hero-checks li::before {
+      content: "✓ ";
+      color: var(--green-bright);
+      font-weight: 900;
+      margin-right: 6px;
+    }
+
+    .hero-visual {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .hero-visual small {
+      display: block;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.84rem;
+    }
+
+    section { padding: 48px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-head p { color: var(--muted); font-size: 1rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .box { padding: 24px; }
+    .box h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 10px; }
+    .box p, .box li { color: var(--muted); font-size: 0.95rem; }
+    .box ul { padding-left: 18px; margin-top: 8px; }
+    .box li { margin-bottom: 6px; }
+    .box li strong { color: var(--ink); }
+
+    .bd-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-btn.active { background: var(--navy); color: #fff; }
+
+    .bd-stage { padding: 18px; text-align: center; overflow: auto; }
+    .bd-stage img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease;
+    }
+    .bd-stage.zoomed img { transform: scale(1.25); transform-origin: top center; }
+
+    .media-img { width: 100%; height: auto; border-radius: 10px; display: block; }
+
+    .photo-card img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card .caption { padding: 14px 16px; }
+    .photo-card h4 { color: var(--navy); margin-bottom: 4px; font-size: 1rem; }
+    .photo-card p { color: var(--muted); font-size: 0.88rem; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+    th { background: var(--navy); color: #fff; font-weight: 700; }
+    td { color: var(--muted); }
+    td strong { color: var(--ink); }
+    tr:nth-child(even) td { background: #f9fbfa; }
+
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item { padding: 18px 22px; }
+    .faq-item h3 { color: var(--navy); font-size: 1.02rem; margin-bottom: 6px; }
+    .faq-item p { color: var(--muted); font-size: 0.94rem; }
+
+    .contact-grid {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .contact-card-info {
+      background: var(--navy);
+      color: #fff;
+      padding: 24px;
+      border-radius: 14px;
+    }
+
+    .contact-card-info h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.2rem; }
+    .contact-card-info p { color: rgba(255, 255, 255, 0.9); font-size: 0.94rem; margin-bottom: 14px; }
+    .contact-direct {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    form { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fbfdfb;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--green);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(34, 122, 61, 0.12);
+    }
+
+    .status-msg {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .status-msg.error { background: #fdecea; color: #9e1c1c; }
+
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 26px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer strong { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3, .contact-grid, .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">AGRI<span>TOP1</span> Canon Sms</a>
+      <nav class="nav-links">
+        <a href="#bd">La BD</a>
+        <a href="#avantages">Avantages</a>
+        <a href="#photos">Sur le terrain</a>
+        <a href="#fonctions">Fonctions</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <a href="#contact" class="btn btn-gold">Demander un devis / accès</a>
+    </div>
+  </header>
+
+  <div class="hero-band">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Brevet déposé à l'INPI • Fonctionne 100 % par SMS, sans Internet</span>
+        <h1>Vos effaroucheurs à gaz <span>dans votre poche.</span></h1>
+        <p class="hero-lead">
+          Agritop1 Canon Sms commande vos canons effaroucheurs à gaz depuis votre smartphone, par SMS, sans Internet :
+          vous programmez, vous tirez, vous arrêtez, où que vous soyez.
+        </p>
+        <ul class="hero-checks">
+          <li>Jusqu'à 3 plages par jour entre le lever et le coucher du soleil, par effaroucheur ou par groupe</li>
+          <li>Tir immédiat en 2 secondes, « Tout arrêter » d'un geste</li>
+          <li>Alerte si un boîtier ne répond plus sous 60 secondes (bannière rouge + notification silencieuse)</li>
+          <li>Jusqu'à 20 effaroucheurs sur un seul smartphone Android (8 et plus)</li>
+        </ul>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#contact" class="btn btn-gold">Commander / Être recontacté</a>
+          <a href="#bd" class="btn" style="background:rgba(255,255,255,0.14);">Découvrir la BD</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="Presentation.png" alt="Coffret solaire Agritop1 et canon effaroucheur à gaz" />
+        <small>Un coffret Agritop1 par canon, avec carte SIM nano et batterie 12 V, piloté par SMS.</small>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="bd">
+      <div class="section-head">
+        <h2>Pigeons, corneilles, étourneaux : ils n'ont qu'à bien se tenir !</h2>
+        <p>Découvrez en 6 cases comment Agritop1 vous évite les déplacements inutiles tout en respectant le voisinage.</p>
+      </div>
+
+      <div class="bd-toolbar">
+        <div class="mode-switch" role="group" aria-label="Zoom bande dessinée">
+          <button type="button" class="mode-btn active" id="btnNormal">Planche complète</button>
+          <button type="button" class="mode-btn" id="btnZoom">Lecture zoom (+25 %)</button>
+        </div>
+        <a href="bd_final.jpg" download class="btn btn-outline" style="padding:9px 15px; font-size:0.88rem;">
+          Télécharger la BD
+        </a>
+      </div>
+
+      <div class="card bd-stage" id="bdStage">
+        <img src="bd_final.jpg" alt="Bande dessinée Agritop1 Canon Sms" />
+      </div>
+    </section>
+
+    <section id="avantages">
+      <div class="section-head">
+        <h2>Le problème, comment ça marche et ce que vous gagnez</h2>
+        <p>Une télécommande simple qui fonctionne là où le réseau mobile arrive, même sans Internet.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card box">
+          <h3>Le problème et comment ça marche</h3>
+          <p style="margin-bottom:10px;">
+            Les oiseaux et les nuisibles coûtent cher aux récoltes, et un canon éloigné se règle sur place :
+            on se déplace pour l'allumer, l'arrêter, changer ses horaires. Un tir mal placé dans la journée dérange aussi le voisinage.
+          </p>
+          <ul>
+            <li><strong>Un coffret par canon :</strong> relié à chaque effaroucheur avec sa carte SIM ; votre smartphone lui parle par SMS.</li>
+            <li><strong>Application Android :</strong> installez l'application (APK remis par ATop1) sur Android 8+ et activez-la avec votre code.</li>
+            <li><strong>Ajout guidé :</strong> numéro de série (4 chiffres) et numéro de carte SIM ; l'application vérifie le boîtier étape par étape.</li>
+            <li><strong>Plannings et surveillance :</strong> jusqu'à 3 plages par jour entre lever et coucher du soleil ; bannière rouge et notification silencieuse si un boîtier ne répond plus.</li>
+          </ul>
+        </div>
+
+        <div class="card box">
+          <h3>Ce que vous gagnez et prérequis</h3>
+          <ul>
+            <li><strong>Du temps et moins de déplacements :</strong> activez, arrêtez ou reprogrammez depuis n'importe quel endroit.</li>
+            <li><strong>Tir immédiat :</strong> en visite de parcelle, maintenez 2 secondes un bouton, le canon tire.</li>
+            <li><strong>Réglable et respectueux :</strong> horaires, durée, intervalle et intensité réglables ; plages bornées lever/coucher du soleil et confirmation avant tir de nuit.</li>
+            <li><strong>Main sûre et sans Internet :</strong> « Tout arrêter » d'un geste, alerte non-réponse, aucune permission Internet dans l'application.</li>
+            <li><strong>À prévoir :</strong> 1 coffret Agritop1 par effaroucheur, smartphone Android 8+ (dédié sur chargeur conseillé), code d'activation (3, 6, 12, 24 mois ou perpétuel), plus par coffret une carte SIM nano dédiée (forfait SMS type ~2 €/mois, ex. Free) et une batterie 12 V (type voiture 106).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="photos">
+      <div class="section-head">
+        <h2>Visuels et photos sur le terrain</h2>
+        <p>Aperçus de présentation et installations sur parcelle.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="card box" style="padding:14px;">
+          <img src="Annonce.png" alt="Visuel de présentation Agritop1" class="media-img" />
+        </div>
+        <div class="card box" style="padding:14px;">
+          <img src="Annoncecarrée.png" alt="Visuel carré Agritop1 Vos effaroucheurs à gaz dans votre poche" class="media-img" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card photo-card">
+          <img src="Photo01.jpg" alt="Coffret solaire Agritop1 et canon en parcelle" />
+          <div class="caption">
+            <h4>Installation en parcelle</h4>
+            <p>Coffret solaire et canon à gaz en culture.</p>
+          </div>
+        </div>
+        <div class="card photo-card">
+          <img src="Photo02.jpg" alt="Coffret solaire Agritop1 vue rapprochée" />
+          <div class="caption">
+            <h4>Coffret solaire autonome</h4>
+            <p>Boîtier métallique avec panneau solaire intégré.</p>
+          </div>
+        </div>
+        <div class="card photo-card">
+          <img src="Photo04.jpg" alt="Coffret Agritop1 en culture" />
+          <div class="caption">
+            <h4>Protection des récoltes</h4>
+            <p>Déploiement sur parcelle sensible.</p>
+          </div>
+        </div>
+        <div class="card photo-card">
+          <img src="Photo05.jpg" alt="Coffret solaire et canon à gaz" />
+          <div class="caption">
+            <h4>Ensemble complet</h4>
+            <p>Coffret Agritop1, bouteille de gaz et effaroucheur.</p>
+          </div>
+        </div>
+        <div class="card photo-card">
+          <img src="Photo06.jpg" alt="Coffret Agritop1 sur le terrain" />
+          <div class="caption">
+            <h4>Fonctionnement autonome</h4>
+            <p>Pilotage par SMS sans connexion Internet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fonctions">
+      <div class="section-head">
+        <h2>Ce que fait l'application</h2>
+        <p>Pilotez jusqu'à 20 boîtiers depuis un seul smartphone, avec plages, groupes, durée, intervalle et intensité.</p>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fonction</th>
+              <th>Ce que cela vous apporte</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Jusqu'à 20 effaroucheurs</strong></td>
+              <td>Tout votre parc dans un seul téléphone</td>
+            </tr>
+            <tr>
+              <td><strong>3 plages par jour et par effaroucheur</strong></td>
+              <td>Des horaires adaptés à chaque parcelle, jamais avant le lever ni après le coucher du soleil</td>
+            </tr>
+            <tr>
+              <td><strong>Groupes d'effaroucheurs</strong></td>
+              <td>Les mêmes heures limites pour plusieurs canons</td>
+            </tr>
+            <tr>
+              <td><strong>Tir immédiat (bouton maintenu 2 secondes)</strong></td>
+              <td>Un tir sur le champ, sans tir par erreur</td>
+            </tr>
+            <tr>
+              <td><strong>Tout arrêter</strong></td>
+              <td>Plannings stoppés et arrêt envoyé à chaque boîtier, avec la confirmation de chacun</td>
+            </tr>
+            <tr>
+              <td><strong>Durée de tir vérifiée avant chaque tir</strong></td>
+              <td>Le boîtier tire la durée réglée ; un SMS de durée ne part que si elle change</td>
+            </tr>
+            <tr>
+              <td><strong>Alerte « sans réponse »</strong></td>
+              <td>Bannière rouge et notification silencieuse si un boîtier ne confirme pas un ordre sous 60 secondes</td>
+            </tr>
+            <tr>
+              <td><strong>Carte et boussole</strong></td>
+              <td>Vos parcelles, vos effaroucheurs et votre position, pour retrouver un boîtier, sans Internet</td>
+            </tr>
+            <tr>
+              <td><strong>Derniers ordres</strong></td>
+              <td>Les 20 derniers ordres et les réponses des boîtiers, avec l'heure</td>
+            </tr>
+            <tr>
+              <td><strong>Android 8 et plus</strong></td>
+              <td>S'installe sur la plupart des smartphones Android, sans Google Play</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <h2>Questions fréquentes</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="card faq-item">
+          <h3>Faut-il Internet ?</h3>
+          <p>Non. Les ordres partent par SMS, la carte fonctionne sans fond de carte en ligne, et l'application n'a aucune permission Internet.</p>
+        </div>
+        <div class="card faq-item">
+          <h3>Que se passe-t-il si un boîtier ne répond plus ?</h3>
+          <p>L'application attend 60 secondes la confirmation de chaque ordre. Sans réponse, elle affiche une bannière rouge et une notification silencieuse ; vous allez vérifier sur place, la boussole vous y guide.</p>
+        </div>
+        <div class="card faq-item">
+          <h3>Peut-on tirer par erreur ?</h3>
+          <p>Le tir immédiat demande de maintenir le bouton 2 secondes, et de nuit l'application demande une confirmation.</p>
+        </div>
+        <div class="card faq-item">
+          <h3>Mes réglages sont-ils perdus à la mise à jour ?</h3>
+          <p>Non : la nouvelle version s'installe par-dessus l'ancienne, sans rien effacer.</p>
+        </div>
+        <div class="card faq-item">
+          <h3>Peut-on couper un client à distance ?</h3>
+          <p>Non, l'application fonctionne hors ligne : une activation déjà installée va jusqu'à sa date de fin. C'est pourquoi la durée (3, 6, 12 ou 24 mois) se choisit au départ, et que le renouvellement passe par un nouveau code (rappel à 60 puis 30 jours ; ajout à la période en cours).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card contact-grid">
+        <div class="contact-card-info">
+          <h3>Fiche contact ATop1</h3>
+          <p>
+            Pour toute demande d'information, de devis ou de code d'activation (4 lettres pour 3, 6, 12, 24 mois ou perpétuel) :
+          </p>
+          <div class="contact-direct">
+            <strong>ATop1 — Arnaud Taupin</strong><br />
+            Téléphone : <strong>06 03 03 61 97</strong><br />
+            Courriel : <strong>arnaud.taupin@cegetel.net</strong><br />
+            Installation : sur place devant le boîtier en quelques minutes (APK remis par ATop1)<br />
+            <em>Agritop1 fait l'objet d'une demande de brevet déposée à l'INPI.</em>
+          </div>
+        </div>
+
+        <form id="clientForm" novalidate>
+          <h3 style="color:var(--navy); margin-bottom:2px;">Formulaire de demande</h3>
+          <div class="form-row">
+            <input id="nom" name="nom" placeholder="Nom *" required />
+            <input id="prenom" name="prenom" placeholder="Prénom *" required />
+          </div>
+          <input id="adresse" name="adresse" placeholder="Adresse / Exploitation" />
+          <div class="form-row">
+            <input id="siret" name="siret" placeholder="SIRET" />
+            <input id="tva" name="tva" placeholder="N° TVA" />
+          </div>
+          <div class="form-row">
+            <input id="courriel" name="courriel" type="email" placeholder="Courriel *" required />
+            <input id="telephone" name="telephone" type="tel" placeholder="Téléphone *" required />
+          </div>
+          <div class="form-row">
+            <select id="duree" name="duree">
+              <option value="12">Durée : 12 mois</option>
+              <option value="3">Durée : 3 mois</option>
+              <option value="6">Durée : 6 mois</option>
+              <option value="24">Durée : 24 mois</option>
+              <option value="Perpétuelle">Durée : Perpétuelle</option>
+            </select>
+            <input id="dateEmission" name="dateEmission" placeholder="Date souhaitée (jj/mm/aaaa)" />
+          </div>
+
+          <input
+            id="apiUrl"
+            type="hidden"
+            value="https://script.google.com/macros/s/AKfycbzYt0LU3vsLcCbaybKEL6l8M2ryLju0D60Lbu8hSa29REm7g1RnYO1yNd3gC5GzCbBm/exec"
+          />
+
+          <button type="submit" class="btn">Envoyer ma demande</button>
+          <div id="msg" class="status-msg" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>ATop1</strong> · 06 03 03 61 97 · arnaud.taupin@cegetel.net — Agritop1 fait l'objet d'une demande de brevet déposée à l'INPI.
+    </div>
+  </footer>
+
+  <script>
+    const btnNormal = document.getElementById('btnNormal');
+    const btnZoom = document.getElementById('btnZoom');
+    const bdStage = document.getElementById('bdStage');
+
+    btnNormal.addEventListener('click', () => {
+      bdStage.classList.remove('zoomed');
+      btnNormal.classList.add('active');
+      btnZoom.classList.remove('active');
+    });
+
+    btnZoom.addEventListener('click', () => {
+      bdStage.classList.add('zoomed');
+      btnZoom.classList.add('active');
+      btnNormal.classList.remove('active');
+    });
+
+    const form = document.getElementById('clientForm');
+    const msg = document.getElementById('msg');
+
+    function showMessage(text, isError) {
+      msg.style.display = 'block';
+      msg.textContent = text;
+      msg.classList.toggle('error', Boolean(isError));
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const apiUrl = document.getElementById('apiUrl').value.trim();
+      const nom = document.getElementById('nom').value.trim();
+      const prenom = document.getElementById('prenom').value.trim();
+      const courriel = document.getElementById('courriel').value.trim();
+      const telDigits = document.getElementById('telephone').value.replace(/\D/g, '');
+      const dateEmission = document.getElementById('dateEmission').value.trim();
+
+      if (!nom || !prenom || !courriel) {
+        showMessage('Merci de renseigner le nom, le prénom et le courriel.', true);
+        return;
+      }
+
+      if (telDigits.length < 9 || telDigits.length > 13) {
+        showMessage('Le téléphone doit contenir entre 9 et 13 chiffres.', true);
+        return;
+      }
+
+      if (dateEmission && !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(dateEmission)) {
+        showMessage('La date doit être au format jj/mm/aaaa.', true);
+        return;
+      }
+
+      showMessage('Envoi en cours...', false);
+
+      try {
+        await fetch(apiUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nom,
+            prenom,
+            adresse: document.getElementById('adresse').value.trim(),
+            siret: document.getElementById('siret').value.trim(),
+            tva: document.getElementById('tva').value.trim(),
+            courriel,
+            telephone: document.getElementById('telephone').value.trim(),
+            duree: document.getElementById('duree').value,
+            dateEmission
+          })
+        });
+
+        showMessage('Demande envoyée ! Elle a bien été transmise.', false);
+        form.reset();
+      } catch (err) {
+        showMessage('Erreur lors de l’envoi. Vous pouvez appeler le 06 03 03 61 97.', true);
+      }
+    });
+  </script>
+</body>
+</html>
