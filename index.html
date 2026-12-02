@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agritop1 Canon Sms (ATop1) — Activation SMS & Suivi Client</title>
+  <style>
+    :root {
+      --bg: #f3f7f2;
+      --surface: #ffffff;
+      --ink: #162218;
+      --muted: #4b5d4f;
+      --accent: #145d2e;
+      --accent-dark: #0d411f;
+      --accent-bright: #248244;
+      --accent-soft: #e5f3ea;
+      --border: #d5e2d8;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(20, 93, 46, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-bright) 100%);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(20, 93, 46, 0.2);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover { background: var(--accent-soft); filter: none; }
+
+    section { padding: 48px 0; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding-top: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid #c5e0ce;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .lead {
+      font-size: 1.04rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .square-ad {
+      aspect-ratio: 1 / 1;
+      background: radial-gradient(circle at top right, #2e9450 0%, #145d2e 58%, #0c3b1c 100%);
+      color: #fff;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .square-ad .tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.18);
+      align-self: flex-start;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .square-ad h2 { font-size: 1.8rem; line-height: 1.15; margin: 10px 0; }
+    .square-ad p { font-size: 0.98rem; opacity: 0.96; }
+
+    .square-ad .cta-pill {
+      display: inline-block;
+      margin-top: 18px;
+      background: #fff;
+      color: var(--accent);
+      font-weight: 800;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 { font-size: 1.55rem; margin-bottom: 6px; color: var(--accent); letter-spacing: -0.015em; }
+    .section-head p { color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+
+    .box {
+      padding: 24px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .box:hover { transform: translateY(-2px); }
+
+    .box h3 { font-size: 1.1rem; color: var(--accent); margin-bottom: 8px; }
+    .box p, .box li { font-size: 0.95rem; color: var(--muted); }
+    .box ul { padding-left: 18px; margin-top: 8px; }
+    .box li { margin-bottom: 5px; }
+
+    .mono-sample {
+      margin-top: 14px;
+      background: #f1f8f3;
+      border: 1px dashed #9ec9ad;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .bd-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .mode-btn.active { background: var(--accent); color: #fff; }
+
+    .bd-stage { padding: 22px; text-align: center; overflow: auto; }
+    .bd-stage img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease;
+    }
+    .bd-stage.zoomed img { transform: scale(1.25); transform-origin: top center; }
+    .bd-caption { margin-top: 12px; font-size: 0.9rem; color: var(--muted); }
+
+    .contact-grid {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    form { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fbfdfb;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(20, 93, 46, 0.12);
+    }
+
+    .status-msg {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .status-msg.error {
+      background: #fdecea;
+      color: #9e1c1c;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--surface);
+      margin-top: 20px;
+    }
+
+    @media (max-width: 880px) {
+      .hero, .grid-2, .grid-3, .contact-grid, .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Agritop1 Canon Sms (ATop1)</a>
+      <nav class="nav-links">
+        <a href="#atouts">Atouts</a>
+        <a href="#fonctionnement">Fonctionnement</a>
+        <a href="#bd">Bande dessinée</a>
+        <a href="#contact">Demande client</a>
+      </nav>
+      <a href="#contact" class="btn">Demander un code</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">Agritop1 Canon Sms • Feuille « Clients » • Mot-clé ATOP1</span>
+        <h1>Des activations SMS carrées et un suivi client limpide dans Google Sheets.</h1>
+        <p class="lead">
+          Une vitrine claire et vivante pour présenter <strong>Agritop1 Canon Sms</strong>, parcourir la bande
+          dessinée <strong>bd_final.jpg</strong> et envoyer directement les demandes vers votre feuille
+          <strong>Clients</strong> sans prise de tête.
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#contact" class="btn">Envoyer une demande</a>
+          <a href="#bd" class="btn btn-outline">Voir la bande dessinée</a>
+        </div>
+      </div>
+
+      <div class="card square-ad" aria-label="Annonce carrée Agritop1">
+        <span class="tag">Annonce carrée 1:1</span>
+        <div>
+          <h2>Agritop1</h2>
+          <p>Abonnements, durées, échéances et codes SMS générés proprement dès validation dans votre feuille.</p>
+          <a href="#contact" class="cta-pill">Démarrer une demande →</a>
+        </div>
+        <small style="opacity:0.9;">SMS type : ATOP1 06XXXXXXXX Prenom XXXX</small>
+      </div>
+    </section>
+
+    <section id="atouts">
+      <div class="section-head">
+        <h2>Ce qu'Agritop1 apporte au quotidien</h2>
+        <p>Un circuit simple entre la prise de contact, la validation dans Google Sheets et l'envoi du SMS.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card box">
+          <h3>Clarté et gain de temps</h3>
+          <p>
+            Chaque demande arrive déjà rangée dans l'onglet <strong>Clients</strong> avec les bonnes colonnes
+            (nom, prénom, adresse, SIRET, TVA, courriel, téléphone, durée et date d'émission).
+          </p>
+          <ul>
+            <li>Moins de ressaisie et moins d'oublis lors de l'enregistrement.</li>
+            <li>Contrôle automatique du téléphone, du prénom, de la durée et de la date.</li>
+            <li>Sécurité anti-collision sur les codes générés.</li>
+          </ul>
+        </div>
+
+        <div class="card box">
+          <h3>Validation maîtrisée avant envoi</h3>
+          <p>
+            Les lignes reçues depuis le formulaire arrivent en <strong>Validé = NON</strong> et
+            <strong>Statut = Suspendu</strong> afin que vous gardiez toujours le contrôle.
+          </p>
+          <ul>
+            <li>Aucun code délivré tant que la ligne n'est pas passée en <strong>OUI</strong> + <strong>Actif</strong>.</li>
+            <li>Calcul automatique de la date limite d'envoi, de la fin indicative et de l'échéance.</li>
+            <li>Message SMS prêt à copier-coller dès validation.</li>
+          </ul>
+          <div class="mono-sample">Exemple : ATOP1 0612345678 Jean ABCD</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fonctionnement">
+      <div class="section-head">
+        <h2>Repères de fonctionnement</h2>
+        <p>Les règles essentielles à garder en tête lors du traitement des dossiers.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card box">
+          <h3>Durées & échéances</h3>
+          <p>
+            Choix de durée : <strong>3, 6, 12, 24 mois</strong> ou <strong>Perpétuelle</strong>.
+            Dates au format <code>jj/mm/aaaa</code> avec suivi automatique de l'échéance (EXPIRÉ, ≤ 30 j,
+            ≤ 60 j, OK ou Perpétuelle).
+          </p>
+        </div>
+        <div class="card box">
+          <h3>Activation en un clin d'œil</h3>
+          <p>
+            Dans Google Sheets, passez <strong>Validé</strong> sur <strong>OUI</strong> et <strong>Statut</strong> sur
+            <strong>Actif</strong> pour faire apparaître le <strong>CODE</strong> et le <strong>SMS à envoyer</strong>.
+          </p>
+        </div>
+        <div class="card box">
+          <h3>Menu Agritop1</h3>
+          <p>
+            Le menu <strong>Agritop1</strong> dans votre tableur permet de préparer la feuille (30 lignes) ou de
+            recalculer les codes et contrôles à tout moment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bd">
+      <div class="section-head">
+        <h2>Mise en situation en bande dessinée</h2>
+        <p>Parcourez <strong>bd_final.jpg</strong> en taille normale ou avec zoom confort (+25 %).</p>
+      </div>
+
+      <div class="bd-toolbar">
+        <div class="mode-switch" role="group" aria-label="Mode d'affichage de la BD">
+          <button type="button" class="mode-btn active" id="btnNormal">Taille normale</button>
+          <button type="button" class="mode-btn" id="btnZoom">Zoom confort (+25%)</button>
+        </div>
+        <a href="bd_final.jpg" download class="btn btn-outline" style="padding:9px 15px; font-size:0.88rem;">
+          Télécharger bd_final.jpg
+        </a>
+      </div>
+
+      <div class="card bd-stage" id="bdStage">
+        <img src="bd_final.jpg" alt="Bande dessinée Agritop1 Canon Sms" />
+        <p class="bd-caption">
+          Placez <code>bd_final.jpg</code> dans le même dossier que <code>index.html</code> pour afficher l'image.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card contact-grid">
+        <div>
+          <span class="badge">Connexion directe Google Sheets</span>
+          <h2 style="margin-bottom:10px;">Envoyer une demande vers « Clients »</h2>
+          <p style="color:var(--muted); margin-bottom:14px;">
+            Remplissez les informations du client : la demande part directement vers votre Web App
+            (<code>/exec</code>) et s'ajoute dans l'onglet <strong>Clients</strong> avec le statut
+            <strong>NON / Suspendu</strong> en attente de votre validation.
+          </p>
+          <label for="apiUrl" style="display:block; font-weight:700; font-size:0.88rem; margin-bottom:6px;">
+            URL Web App (/exec)
+          </label>
+          <input
+            id="apiUrl"
+            type="url"
+            value="https://script.google.com/macros/s/AKfycbykPpaePm67G09_eNENxtNz_37cPG2v4ojYorLIMxfM3FgQ4z4S0llyc2o47qG8mlxL/exec"
+            required
+          />
+        </div>
+
+        <form id="clientForm" novalidate>
+          <div class="form-row">
+            <input id="nom" name="nom" placeholder="Nom *" required />
+            <input id="prenom" name="prenom" placeholder="Prénom *" required />
+          </div>
+          <input id="adresse" name="adresse" placeholder="Adresse" />
+          <div class="form-row">
+            <input id="siret" name="siret" placeholder="SIRET (14 chiffres)" />
+            <input id="tva" name="tva" placeholder="N° TVA" />
+          </div>
+          <div class="form-row">
+            <input id="courriel" name="courriel" type="email" placeholder="Courriel *" required />
+            <input id="telephone" name="telephone" type="tel" placeholder="Téléphone (ex: 0612345678) *" required />
+          </div>
+          <div class="form-row">
+            <select id="duree" name="duree">
+              <option value="12">Durée : 12 mois</option>
+              <option value="3">Durée : 3 mois</option>
+              <option value="6">Durée : 6 mois</option>
+              <option value="24">Durée : 24 mois</option>
+              <option value="Perpétuelle">Durée : Perpétuelle</option>
+            </select>
+            <input id="dateEmission" name="dateEmission" placeholder="Date émission (jj/mm/aaaa)" />
+          </div>
+
+          <button type="submit" class="btn">Envoyer vers la feuille « Clients »</button>
+          <div id="msg" class="status-msg" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Agritop1 Canon Sms (ATop1) — Vitrine commerciale & collecte vers Google Sheets
+    </div>
+  </footer>
+
+  <script>
+    const btnNormal = document.getElementById('btnNormal');
+    const btnZoom = document.getElementById('btnZoom');
+    const bdStage = document.getElementById('bdStage');
+
+    btnNormal.addEventListener('click', () => {
+      bdStage.classList.remove('zoomed');
+      btnNormal.classList.add('active');
+      btnZoom.classList.remove('active');
+    });
+
+    btnZoom.addEventListener('click', () => {
+      bdStage.classList.add('zoomed');
+      btnZoom.classList.add('active');
+      btnNormal.classList.remove('active');
+    });
+
+    const form = document.getElementById('clientForm');
+    const msg = document.getElementById('msg');
+
+    function showMessage(text, isError) {
+      msg.style.display = 'block';
+      msg.textContent = text;
+      msg.classList.toggle('error', Boolean(isError));
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const apiUrl = document.getElementById('apiUrl').value.trim();
+      const nom = document.getElementById('nom').value.trim();
+      const prenom = document.getElementById('prenom').value.trim();
+      const courriel = document.getElementById('courriel').value.trim();
+      const telDigits = document.getElementById('telephone').value.replace(/\D/g, '');
+      const dateEmission = document.getElementById('dateEmission').value.trim();
+
+      if (!apiUrl || !nom || !prenom || !courriel) {
+        showMessage('Merci de renseigner le nom, le prénom, le courriel et l’URL /exec.', true);
+        return;
+      }
+
+      if (telDigits.length < 9 || telDigits.length > 13) {
+        showMessage('Le numéro de téléphone doit contenir entre 9 et 13 chiffres.', true);
+        return;
+      }
+
+      if (dateEmission && !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(dateEmission)) {
+        showMessage('La date d’émission doit respecter le format jj/mm/aaaa.', true);
+        return;
+      }
+
+      showMessage('Envoi en cours vers la feuille « Clients »...', false);
+
+      try {
+        await fetch(apiUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nom,
+            prenom,
+            adresse: document.getElementById('adresse').value.trim(),
+            siret: document.getElementById('siret').value.trim(),
+            tva: document.getElementById('tva').value.trim(),
+            courriel,
+            telephone: document.getElementById('telephone').value.trim(),
+            duree: document.getElementById('duree').value,
+            dateEmission
+          })
+        });
+
+        showMessage('Demande envoyée. Vérifiez la feuille « Clients » (statut initial : NON / Suspendu).', false);
+        form.reset();
+      } catch (err) {
+        showMessage('Erreur lors de l’envoi. Vérifiez la connexion ou le déploiement de la Web App.', true);
+      }
+    });
+  </script>
+</body>
+</html>
