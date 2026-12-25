@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agritop1 Canon Sms — L'effaroucheur connecté</title>
+  <style>
+    :root {
+      --navy: #0e2c4e;
+      --navy-dark: #091d35;
+      --green: #227a3d;
+      --green-bright: #34a853;
+      --green-soft: #e8f5ec;
+      --gold: #f0c419;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --ink: #17231c;
+      --muted: #4b5c52;
+      --border: #d5e0da;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(14, 44, 78, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand span { color: var(--green-bright); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:hover { background: #1b6331; transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); color: var(--navy-dark); }
+    .btn-gold:hover { background: #e0b40d; }
+
+    .top-banner-wrap {
+      padding: 24px 0 0;
+    }
+
+    .hero-band {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #16446b 100%);
+      color: #fff;
+      padding: 48px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(52, 168, 83, 0.2);
+      border: 1px solid rgba(52, 168, 83, 0.45);
+      color: #8ce6a3;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      line-height: 1.14;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 20px;
+    }
+
+    .hero-checks {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 24px;
+      font-size: 0.96rem;
+    }
+
+    .hero-checks li::before {
+      content: "✓ ";
+      color: var(--green-bright);
+      font-weight: 900;
+      margin-right: 6px;
+    }
+
+    .hero-visual {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .hero-visual small {
+      display: block;
+      margin-top: 10px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.84rem;
+    }
+
+    section { padding: 48px 0; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .box { padding: 24px; }
+    .media-img { width: 100%; max-width: 100%; height: auto; border-radius: 10px; display: block; }
+
+    .contact-grid {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .contact-card-info {
+      background: var(--navy);
+      color: #fff;
+      padding: 24px;
+      border-radius: 14px;
+    }
+
+    .contact-card-info h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.2rem; }
+    .contact-card-info p { color: rgba(255, 255, 255, 0.9); font-size: 0.94rem; margin-bottom: 14px; }
+    .contact-direct {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.75;
+    }
+
+    form { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fbfdfb;
+      color: var(--ink);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--green);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(34, 122, 61, 0.12);
+    }
+
+    .status-msg {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .status-msg.error { background: #fdecea; color: #9e1c1c; }
+
+    footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 26px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer strong { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .contact-grid, .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      section { padding: 32px 0; }
+      .hero-band { padding: 30px 0 36px; }
+      .box, .contact-grid { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">AGRI<span>TOP1</span> Canon Sms</a>
+      <a href="#contact" class="btn btn-gold">Demander un devis / accès</a>
+    </div>
+  </header>
+
+  <div class="container top-banner-wrap">
+    <div class="card box" style="padding:14px;">
+      <img src="Annonce.png" alt="Visuel de présentation Agritop1" class="media-img" />
+    </div>
+  </div>
+
+  <div class="hero-band">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Brevet déposé à l'INPI • Fonctionne 100 % par SMS, sans Internet</span>
+        <h1>Vos effaroucheurs à gaz <span>connectés.</span></h1>
+        <p class="hero-lead">
+          Agritop1 Canon Sms commande vos canons effaroucheurs à gaz depuis votre smartphone, par SMS et sans Internet :
+          vous programmez, vous engagez, vous arrêtez, où que vous soyez.
+        </p>
+        <ul class="hero-checks">
+          <li>Jusqu'à 3 plages par jour entre le lever et le coucher du soleil, par effaroucheur ou par groupe d'effaroucheurs</li>
+          <li>Tir immédiat en 2 secondes, « Tout arrêter » d'un geste</li>
+          <li>Alerte si un boîtier ne répond plus sous 60 secondes (bannière rouge + notification silencieuse)</li>
+          <li>Jusqu'à 20 effaroucheurs sur un seul smartphone Android (8 et plus)</li>
+        </ul>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#contact" class="btn btn-gold">Commander / Être recontacté</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="Presentation.png" alt="Coffret solaire Agritop1 et canon effaroucheur à gaz" />
+        <small>Un coffret Agritop1 par canon, avec carte SIM nano et batterie 12 V, piloté par SMS.</small>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="contact">
+      <div class="card contact-grid">
+        <div class="contact-card-info">
+          <h3>Fiche contact ATop1</h3>
+          <p>
+            Pour toute demande d'information, de devis ou de code d'activation (pour 3, 6, 12, 24 mois ou perpétuel) :
+          </p>
+          <div class="contact-direct">
+            <strong>ATop1 — Arnaud Taupin</strong><br />
+            Téléphone : <strong>06 03 03 61 97</strong><br />
+            Courriel : <strong>arnaud.taupin@cegetel.net</strong><br />
+            Le produit est livré prêt à l’emploi : la carte SIM, fournie par le client, est déjà installée. L’ensemble est soigneusement scellé, garantissant ainsi son intégrité et sa conformité. L’application est également préinstallée et configurée sur le smartphone du client, pour une utilisation immédiate et simplifiée.<br />
+            <em>Agritop1 fait l'objet d'une demande de brevet déposée à l'INPI.</em>
+          </div>
+        </div>
+
+        <form id="clientForm" novalidate>
+          <h3 style="color:var(--navy); margin-bottom:2px;">Formulaire de demande</h3>
+          <div class="form-row">
+            <input id="nom" name="nom" placeholder="Nom *" required />
+            <input id="prenom" name="prenom" placeholder="Prénom *" required />
+          </div>
+          <input id="adresse" name="adresse" placeholder="Adresse / Exploitation" />
+          <div class="form-row">
+            <input id="siret" name="siret" placeholder="SIRET" />
+            <input id="tva" name="tva" placeholder="N° TVA" />
+          </div>
+          <div class="form-row">
+            <input id="courriel" name="courriel" type="email" placeholder="Courriel *" required />
+            <input id="telephone" name="telephone" type="tel" placeholder="Téléphone *" required />
+          </div>
+          <div class="form-row">
+            <select id="duree" name="duree">
+              <option value="12">Durée : 12 mois</option>
+              <option value="3">Durée : 3 mois</option>
+              <option value="6">Durée : 6 mois</option>
+              <option value="24">Durée : 24 mois</option>
+              <option value="Perpétuelle">Durée : Perpétuelle</option>
+            </select>
+            <input id="dateEmission" name="dateEmission" placeholder="Date souhaitée (jj/mm/aaaa)" />
+          </div>
+
+          <input
+            id="apiUrl"
+            type="hidden"
+            value="https://script.google.com/macros/s/AKfycbzYt0LU3vsLcCbaybKEL6l8M2ryLju0D60Lbu8hSa29REm7g1RnYO1yNd3gC5GzCbBm/exec"
+          />
+
+          <button type="submit" class="btn">Envoyer ma demande</button>
+          <div id="msg" class="status-msg" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>ATop1</strong> · 06 03 03 61 97 · arnaud.taupin@cegetel.net — Agritop1 fait l'objet d'une demande de brevet déposée à l'INPI.
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('clientForm');
+    const msg = document.getElementById('msg');
+
+    function showMessage(text, isError) {
+      msg.style.display = 'block';
+      msg.textContent = text;
+      msg.classList.toggle('error', Boolean(isError));
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const apiUrl = document.getElementById('apiUrl').value.trim();
+      const nom = document.getElementById('nom').value.trim();
+      const prenom = document.getElementById('prenom').value.trim();
+      const courriel = document.getElementById('courriel').value.trim();
+      const telDigits = document.getElementById('telephone').value.replace(/\D/g, '');
+      const dateEmission = document.getElementById('dateEmission').value.trim();
+
+      if (!nom || !prenom || !courriel) {
+        showMessage('Merci de renseigner le nom, le prénom et le courriel.', true);
+        return;
+      }
+
+      if (telDigits.length < 9 || telDigits.length > 13) {
+        showMessage('Le téléphone doit contenir entre 9 et 13 chiffres.', true);
+        return;
+      }
+
+      if (dateEmission && !/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(dateEmission)) {
+        showMessage('La date doit être au format jj/mm/aaaa.', true);
+        return;
+      }
+
+      showMessage('Envoi en cours...', false);
+
+      try {
+        await fetch(apiUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nom,
+            prenom,
+            adresse: document.getElementById('adresse').value.trim(),
+            siret: document.getElementById('siret').value.trim(),
+            tva: document.getElementById('tva').value.trim(),
+            courriel,
+            telephone: document.getElementById('telephone').value.trim(),
+            duree: document.getElementById('duree').value,
+            dateEmission
+          })
+        });
+
+        showMessage('Demande envoyée ! Elle a bien été transmise.', false);
+        form.reset();
+      } catch (err) {
+        showMessage('Erreur lors de l’envoi. Vous pouvez appeler le 06 03 03 61 97.', true);
+      }
+    });
+  </script>
+</body>
+</html>
